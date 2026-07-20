@@ -8,8 +8,9 @@ Github Action to execute Ansible Playbooks using fixed Ansible versions.
 |      v1.3      |      2.8.5      |
 |      v1.4      |      2.9.11     |
 |      v1.5      |      2.19.11    |
+|     v1.5.1     |      2.19.11    |
 
-Version 1.5 uses `ansible-core` on Python 3.13. Collections required by a
+Version 1.5 and later use `ansible-core` on Python 3.13. Collections required by a
 playbook can be installed through `requirementsFile`.
 
 ## Inputs
@@ -42,7 +43,7 @@ Choose out of 4 verbosity log levels. See ansible documentation for details.
 
 ## Example Usage
 ```yaml
-uses: freeyoung/ansible-playbook-docker-action@v1.5
+uses: freeyoung/ansible-playbook-docker-action@v1.5.1
 with:
   playbookName: 'simple-playbook.yml'
   inventoryFile: 'my-inventory.yml'
