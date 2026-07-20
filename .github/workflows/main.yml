@@ -7,6 +7,13 @@ jobs:
     name: Execute Sample Playbook
     steps:
       - uses: actions/checkout@v4
+      - name: Verify SSH host-key compatibility default
+        run: |
+          docker build --tag ansible-playbook-docker-action:test .
+          docker run --rm --entrypoint ansible-config \
+            ansible-playbook-docker-action:test dump \
+            | grep --fixed-strings --line-regexp \
+              'HOST_KEY_CHECKING(/etc/ansible/ansible.cfg) = False'
       - name: Execute Playbook Action Step
         id: Execution
         uses: ./
