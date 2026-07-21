@@ -3,7 +3,12 @@ FROM serversideup/ansible-core:2.19.11-alpine3.22-python3.13-v2.0.0@sha256:69b2c
 COPY entrypoint.sh /entrypoint.sh
 COPY envsubst.py /usr/local/bin/envsubst
 COPY ansible.cfg /etc/ansible/ansible.cfg
+COPY collections/requirements.yml /tmp/collections-requirements.yml
 
-RUN chmod +x /entrypoint.sh /usr/local/bin/envsubst
+RUN ansible-galaxy collection install \
+      --force \
+      -r /tmp/collections-requirements.yml \
+    && chmod +x /entrypoint.sh /usr/local/bin/envsubst \
+    && rm /tmp/collections-requirements.yml
 
 ENTRYPOINT ["/entrypoint.sh"]
