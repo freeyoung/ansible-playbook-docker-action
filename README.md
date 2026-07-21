@@ -10,8 +10,8 @@ Github Action to execute Ansible Playbooks using fixed Ansible versions.
 |      v1.5      |      2.19.11    |
 |     v1.5.1     |      2.19.11    |
 
-Version 1.5 and later use `ansible-core` on Python 3.13. Collections required by a
-playbook can be installed through `requirementsFile`.
+Version 1.5 and later use `ansible-core` on Python 3.13. The `ansible.posix` collection is
+included in the action image. Additional roles can be installed through `requirementsFile`.
 
 ## Inputs
 ### `playbookName`
@@ -27,7 +27,7 @@ This will trigger `ansible-galaxy install -r <requirementsFile>` before your pla
 **Optional** Token to access git source of roles to download. Only needed for private git sources. Github Account needs to be linked to Ansible Galaxy.
 ### `rolesPath`
 **Optional** Additionally to `requirementsFile` above you can specify a custom roles path for your
-roles to be installed in. This variable is useless without `requirementsFile`. 
+roles to be installed in. This variable is useless without `requirementsFile`.
 It simply adds `--roles-path <rolesPath>` to the galaxy command.
 ### `keyFile`
 **Optional** ssh keyfile to use for connection to hosts. If vaulted use `keyFileVaultPass` to decrypt.
