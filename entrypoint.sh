@@ -81,10 +81,17 @@ else
     echo "\$INPUT_GALAXYGITHUBTOKEN not set. Won't do any authentication for roles installation."
   fi
 
-  ansible-galaxy install --force \
-    --roles-path ${ROLES_PATH} \
-    -r ${REQUIREMENTS} \
-    ${VERBOSITY}
+  if [ -n "$ROLES_PATH" ]
+  then
+    ansible-galaxy install --force \
+      --roles-path "$ROLES_PATH" \
+      -r "$REQUIREMENTS" \
+      ${VERBOSITY}
+  else
+    ansible-galaxy install --force \
+      -r "$REQUIREMENTS" \
+      ${VERBOSITY}
+  fi
 fi
 
 # Evaluate extra vars file
